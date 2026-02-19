@@ -269,6 +269,7 @@ class SvgCanvas {
     container.addEventListener('dblclick', this.dblClickEvent)
     container.addEventListener('mouseup', this.mouseUpEvent)
     container.addEventListener('mouseleave', this.mouseOutEvent)
+    container.addEventListener('wheel', this.DOMMouseScrollEvent, { passive: false })
     container.addEventListener('mousewheel', this.DOMMouseScrollEvent)
     container.addEventListener('DOMMouseScroll', this.DOMMouseScrollEvent)
 

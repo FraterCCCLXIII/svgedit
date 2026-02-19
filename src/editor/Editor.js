@@ -271,7 +271,7 @@ class Editor extends EditorStartup {
       {
         key: ['delete/backspace', true],
         fn: () => {
-          if (this.selectedElement || this.multiselected) {
+          if (this.svgCanvas.getSelectedElements().some(Boolean)) {
             this.svgCanvas.deleteSelectedElements()
           }
         }
@@ -428,8 +428,12 @@ class Editor extends EditorStartup {
     })
     // register the keydown event
     document.addEventListener('keydown', (e) => {
-      // only track keyboard shortcuts for the body containing the SVG-Editor
-      if (e.target.nodeName !== 'BODY') return
+      const target = /** @type {HTMLElement} */ (e.target)
+      const targetNodeName = target?.nodeName ?? ''
+      const isEditableTarget = target?.isContentEditable ||
+        ['INPUT', 'TEXTAREA', 'SELECT', 'OPTION'].includes(targetNodeName)
+      // Keep shortcuts active on canvas after selection while avoiding text/form fields.
+      if (isEditableTarget) return
       // normalize key
       const key = `${e.altKey ? 'alt+' : ''}${e.shiftKey ? 'shift+' : ''}${
         e.metaKey ? 'meta+' : ''

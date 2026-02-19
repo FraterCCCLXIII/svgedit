@@ -1444,7 +1444,8 @@ const mouseDownEvent = (evt) => {
 const DOMMouseScrollEvent = (e) => {
   const zoom = svgCanvas.getZoom()
   const { $id } = svgCanvas
-  if (!e.shiftKey) { return }
+  // Allow zooming from both keyboard+wheel and pinch gestures (Ctrl+wheel).
+  if (!e.shiftKey && !e.ctrlKey) { return }
 
   e.preventDefault()
 
@@ -1480,7 +1481,16 @@ const DOMMouseScrollEvent = (e) => {
   const wOffsetLeft = wOffset.left + rulerwidth
   const wOffsetTop = wOffset.top + rulerwidth
 
-  const delta = (e.wheelDelta) ? e.wheelDelta : (e.detail) ? -e.detail : 0
+  const hasWheelDelta = Number.isFinite(e.wheelDelta)
+  const hasDetail = Number.isFinite(e.detail)
+  const hasDeltaY = Number.isFinite(e.deltaY)
+  const delta = hasWheelDelta
+    ? e.wheelDelta
+    : hasDetail
+      ? -e.detail
+      : hasDeltaY
+        ? -e.deltaY
+        : 0
   if (!delta) { return }
 
   let factor = Math.max(3 / 4, Math.min(4 / 3, (delta)))

@@ -759,7 +759,7 @@ class TopPanel {
    * @returns {void}
    */
   deleteSelected () {
-    if (this.editor.selectedElement || this.editor.multiselected) {
+    if (this.editor.svgCanvas.getSelectedElements().some(Boolean)) {
       this.editor.svgCanvas.deleteSelectedElements()
     }
   }

@@ -1,12 +1,68 @@
 // http://ross.posterous.com/2008/08/19/iphone-touch-events-in-javascript/
+let pinchDistance = null
+let pinchInProgress = false
+
+const resetPinchState = () => {
+  pinchDistance = null
+  pinchInProgress = false
+}
+
+const getTouchDistance = (touchA, touchB) => {
+  const dx = touchA.clientX - touchB.clientX
+  const dy = touchA.clientY - touchB.clientY
+  return Math.hypot(dx, dy)
+}
+
 /**
  *
  * @param {Event} ev
  * @returns {void}
  */
 const touchHandler = (ev) => {
+  const { touches, changedTouches } = ev
+
+  if ((touches?.length ?? 0) === 2) {
+    ev.preventDefault()
+    pinchInProgress = true
+    const [touchA, touchB] = touches
+    const nextDistance = getTouchDistance(touchA, touchB)
+
+    if (ev.type === 'touchstart' || pinchDistance === null) {
+      pinchDistance = nextDistance
+      return
+    }
+
+    if (ev.type === 'touchmove') {
+      const distanceDelta = nextDistance - pinchDistance
+      if (Math.abs(distanceDelta) < 2) {
+        return
+      }
+      const midpointX = (touchA.clientX + touchB.clientX) / 2
+      const midpointY = (touchA.clientY + touchB.clientY) / 2
+      const zoomOut = distanceDelta < 0
+      const wheelEvent = new WheelEvent('wheel', {
+        bubbles: true,
+        cancelable: true,
+        clientX: midpointX,
+        clientY: midpointY,
+        ctrlKey: true,
+        deltaY: zoomOut ? 100 : -100
+      })
+      const canvasTarget = document.getElementById('svgcanvas') || touchA.target
+      canvasTarget.dispatchEvent(wheelEvent)
+      pinchDistance = nextDistance
+    }
+    return
+  }
+
+  if ((touches?.length ?? 0) < 2 && (ev.type === 'touchend' || ev.type === 'touchcancel')) {
+    if (pinchInProgress) {
+      resetPinchState()
+      return
+    }
+  }
+
   ev.preventDefault()
-  const { changedTouches } = ev
   const first = changedTouches[0]
 
   let type = ''

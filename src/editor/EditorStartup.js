@@ -329,9 +329,13 @@ class EditorStartup {
       return true
     })
 
-    // preventing browser's scaling with Ctrl+wheel
+    // Prevent browser page zoom with Ctrl+wheel and forward unhandled
+    // pinch-wheel events to the canvas zoom handler.
     this.$container.addEventListener('wheel', (e) => {
       if (e.ctrlKey) {
+        if (!e.defaultPrevented) {
+          this.svgCanvas.DOMMouseScrollEvent(e)
+        }
         e.preventDefault()
       }
     })
@@ -362,9 +366,16 @@ class EditorStartup {
       }
     })
 
-    // Add a new shortcut for zoom in/out : Alt + Wheels
+    // Add shortcut zoom handlers for gesture-modified wheel events.
     this.workarea.addEventListener('wheel', (e) => {
-      if (e.altKey) {
+      if (e.ctrlKey) {
+        e.preventDefault()
+        const currentZoom = this.svgCanvas.getZoom()
+        const nextZoom = e.deltaY > 0 ? currentZoom * 0.9 : currentZoom * 1.1
+        this.svgCanvas.setCurrentZoom(Math.min(10, Math.max(0.01, nextZoom)))
+        this.updateCanvas(true)
+        $id('zoom').value = (this.svgCanvas.getZoom() * 100).toFixed(1)
+      } else if (e.altKey) {
         e.preventDefault()
         this.svgCanvas.setZoom(e.deltaY > 0 ? this.svgCanvas.getZoom() * 0.9 : this.svgCanvas.getZoom() * 1.1, true)
         this.updateCanvas(true)
