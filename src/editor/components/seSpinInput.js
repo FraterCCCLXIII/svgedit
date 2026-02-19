@@ -24,14 +24,25 @@ template.innerHTML = `
     position: relative;
     margin-left: -4px;
     margin-right: 1px;
-    color: #fff;
+    color: hsl(var(--text-secondary));
+    font-family: var(--font-ui);
+    font-size: var(--text-sm);
   }
   elix-number-spin-box {
-    background-color: var(--input-color);
-    border-radius: 3px;
+    background-color: hsl(var(--surface-2));
+    border: 1px solid hsl(var(--border-subtle));
+    border-radius: var(--radius-sm);
     height: 20px;
     margin-top: 1px;
     vertical-align: top;
+    color: hsl(var(--text-primary));
+    font-family: var(--font-mono);
+    transition: border-color var(--duration-fast) var(--ease-default),
+      background-color var(--duration-fast) var(--ease-default);
+  }
+  elix-number-spin-box:focus-within {
+    border-color: hsl(var(--accent-primary));
+    background-color: hsl(var(--surface-3));
   }
   elix-number-spin-box::part(spin-button) {
     padding: 0px;

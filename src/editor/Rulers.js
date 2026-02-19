@@ -28,6 +28,8 @@ class Rulers {
     this.rulerX = $id('ruler_x')
     this.rulerY = $id('ruler_y')
     this.rulerCorner = $id('ruler_corner')
+    this.rulerXTrack = $id('ruler_x_track')
+    this.rulerYTrack = $id('ruler_y_track')
   }
 
   display (on) {
@@ -61,10 +63,32 @@ class Rulers {
     if (!scanvas) { scanvas = document.getElementById('svgcanvas') }
 
     let d; let i
-    const limit = 30000
     const contentElem = this.svgCanvas.getSvgContent()
     const units = getTypeMap()
     const unit = units[this.editor.configObj.curConfig.baseUnit] // 1 = 1px
+    const createTick = (isX, position, major = false) => {
+      const tick = document.createElement('span')
+      tick.className = `ruler-tick ${major ? 'ruler-tick-major' : 'ruler-tick-minor'}`
+      if (isX) {
+        tick.style.left = `${position}px`
+        tick.style.height = `${major ? 15 : 2 + (position % 2 ? 5 : 3)}px`
+      } else {
+        tick.style.top = `${position}px`
+        tick.style.width = `${major ? 15 : 2 + (position % 2 ? 5 : 3)}px`
+      }
+      return tick
+    }
+    const createLabel = (isX, label, position) => {
+      const labelEl = document.createElement('span')
+      labelEl.className = 'ruler-label'
+      labelEl.textContent = String(label)
+      if (isX) {
+        labelEl.style.left = `${position + 2}px`
+      } else {
+        labelEl.style.top = `${position + 12}px`
+      }
+      return labelEl
+    }
 
     // draw x ruler then y ruler
     for (d = 0; d < 2; d++) {
@@ -72,15 +96,9 @@ class Rulers {
       const dim = isX ? 'x' : 'y'
       const lentype = isX ? 'width' : 'height'
       const contentDim = Number(contentElem.getAttribute(dim))
-      const $hcanvOrig = $id('ruler_' + dim).querySelector('canvas')
+      const track = isX ? this.rulerXTrack : this.rulerYTrack
+      if (!track) continue
 
-      // Bit of a hack to fully clear the canvas in Safari & IE9
-      const $hcanv = $hcanvOrig.cloneNode(true)
-      $hcanvOrig.replaceWith($hcanv)
-
-      const hcanv = $hcanv
-
-      // Set the canvas size to the width of the container
       let rulerLen
       if (lentype === 'width') {
         rulerLen = parseFloat(getComputedStyle(scanvas, null).width.replace('px', ''))
@@ -88,47 +106,16 @@ class Rulers {
         rulerLen = parseFloat(getComputedStyle(scanvas, null).height.replace('px', ''))
       }
       const totalLen = rulerLen
-      hcanv.parentNode.style[lentype] = totalLen + 'px'
-      let ctx = hcanv.getContext('2d')
-      let ctxArr; let num; let ctxArrNum
-
-      ctx.fillStyle = 'rgb(200,0,0)'
-      ctx.fillRect(0, 0, hcanv.width, hcanv.height)
-
-      // Remove any existing canvasses
-      const elements = Array.prototype.filter.call($hcanv.parentNode.children, function (child) {
-        return child !== $hcanv
-      })
-      Array.from(elements).forEach(function (element) {
-        element.remove()
-      })
-
-      // Create multiple canvases when necessary (due to browser limits)
-      if (rulerLen >= limit) {
-        ctxArrNum = Number.parseInt(rulerLen / limit) + 1
-        ctxArr = []
-        ctxArr[0] = ctx
-        let copy
-        for (i = 1; i < ctxArrNum; i++) {
-          hcanv[lentype] = limit
-          copy = hcanv.cloneNode(true)
-          hcanv.parentNode.append(copy)
-          ctxArr[i] = copy.getContext('2d')
-        }
-
-        copy[lentype] = rulerLen % limit
-
-        // set copy width to last
-        rulerLen = limit
-      }
-
-      hcanv[lentype] = rulerLen
+      track.style[lentype] = `${totalLen}px`
+      track.textContent = ''
+      const fragment = document.createDocumentFragment()
 
       const uMulti = unit * zoom
 
       // Calculate the main number interval
       const rawM = 50 / uMulti
       let multi = 1
+      let num
       for (i = 0; i < this.rulerIntervals.length; i++) {
         num = this.rulerIntervals[i]
         multi = num
@@ -139,24 +126,13 @@ class Rulers {
 
       const bigInt = multi * uMulti
 
-      ctx.font = '9px sans-serif'
-
       let rulerD = ((contentDim / uMulti) % multi) * uMulti
       let labelPos = rulerD - bigInt
-      // draw big intervals
-      let ctxNum = 0
+
       while (rulerD < totalLen) {
         labelPos += bigInt
-        // const realD = rulerD - contentDim; // Currently unused
-
         const curD = Math.round(rulerD) + 0.5
-        if (isX) {
-          ctx.moveTo(curD, 15)
-          ctx.lineTo(curD, 0)
-        } else {
-          ctx.moveTo(15, curD)
-          ctx.lineTo(0, curD)
-        }
+        fragment.append(createTick(isX, curD, true))
 
         num = (labelPos - contentDim) / uMulti
         let label
@@ -171,48 +147,18 @@ class Rulers {
         if (label !== 0 && label !== 1000 && label % 1000 === 0) {
           label = (label / 1000) + 'K'
         }
-
-        if (isX) {
-          ctx.fillText(label, rulerD + 2, 8)
-        } else {
-          // draw label vertically
-          const str = String(label).split('')
-          for (i = 0; i < str.length; i++) {
-            ctx.fillText(str[i], 1, (rulerD + 9) + i * 9)
-          }
-        }
+        fragment.append(createLabel(isX, label, rulerD))
 
         const part = bigInt / 10
         // draw the small intervals
         for (i = 1; i < 10; i++) {
-          let subD = Math.round(rulerD + part * i) + 0.5
-          if (ctxArr && subD > rulerLen) {
-            ctxNum++
-            ctx.stroke()
-            if (ctxNum >= ctxArrNum) {
-              i = 10
-              rulerD = totalLen
-              continue
-            }
-            ctx = ctxArr[ctxNum]
-            rulerD -= limit
-            subD = Math.round(rulerD + part * i) + 0.5
-          }
-
-          // odd lines are slighly longer
-          const lineNum = (i % 2) ? 12 : 10
-          if (isX) {
-            ctx.moveTo(subD, 15)
-            ctx.lineTo(subD, lineNum)
-          } else {
-            ctx.moveTo(15, subD)
-            ctx.lineTo(lineNum, subD)
-          }
+          const subD = Math.round(rulerD + part * i) + 0.5
+          if (subD >= totalLen) continue
+          fragment.append(createTick(isX, subD, false))
         }
         rulerD += bigInt
       }
-      ctx.strokeStyle = '#000'
-      ctx.stroke()
+      track.append(fragment)
     }
   }
 }

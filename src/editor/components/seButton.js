@@ -3,28 +3,29 @@ import { t } from '../locale.js'
 const template = document.createElement('template')
 template.innerHTML = `
   <style>
-  @keyframes btnHover {
-    from {
-      background-color: var(--main-bg-color);
-    }
-
-    to {
-      background-color: var(--icon-bg-color-hover);
-    }
+  :host {
+    display: inline-flex;
   }
-  :host(:hover) :not(.disabled)
-  {
-    animation: btnHover 0.2s forwards;
+  :host(:focus-visible) div {
+    outline: 2px solid hsl(var(--accent-primary));
+    outline-offset: 1px;
   }
-  div
-  {
+  div {
     height: 24px;
     width: 24px;
     margin: 4px 1px 4px;
     padding: 3px;
-    background-color: var(--icon-bg-color);
+    background-color: hsl(var(--surface-2));
+    border: 1px solid hsl(var(--border-subtle));
     cursor: pointer;
-    border-radius: 3px;
+    border-radius: var(--radius-sm);
+    transition: background-color var(--duration-fast) var(--ease-default),
+      border-color var(--duration-fast) var(--ease-default),
+      transform var(--duration-fast) var(--ease-default);
+  }
+  :host(:hover) div:not(.disabled) {
+    background-color: hsl(var(--surface-3));
+    border-color: hsl(var(--border-default));
   }
   .small {
     width: 14px;
@@ -38,11 +39,13 @@ template.innerHTML = `
     height: 100%;
   }
   .pressed {
-    background-color: var(--icon-bg-color-hover);
+    background-color: hsl(var(--accent-primary) / 0.18);
+    border-color: hsl(var(--accent-primary));
   }
   .disabled {
     opacity: 0.3;
     cursor: default;
+    pointer-events: none;
   }
   </style>
   <div title="title">

@@ -47,9 +47,8 @@ export class ExplorerButton extends HTMLElement {
     :host {
       position:relative;
     }
-    .menu-button:hover, se-button:hover, .menu-item:hover
-    {
-      background-color: var(--icon-bg-color-hover);
+    .menu-button:hover, se-button:hover, .menu-item:hover {
+      background-color: hsl(var(--surface-3));
     }
     img {
       border: none;
@@ -59,25 +58,30 @@ export class ExplorerButton extends HTMLElement {
     .overall.pressed .button-icon,
     .overall.pressed,
     .menu-item.pressed {
-      background-color: var(--icon-bg-color-hover) !important;
+      background-color: hsl(var(--accent-primary) / 0.18) !important;
     }
     .overall.pressed .menu-button {
-      background-color: var(--icon-bg-color-hover) !important;
+      background-color: hsl(var(--accent-primary) / 0.18) !important;
+      border-color: hsl(var(--accent-primary));
     }
     .disabled {
       opacity: 0.3;
       cursor: default;
+      pointer-events: none;
     }
     .menu-button {
       height: 24px;
       width: 24px;
       margin: 2px 1px 4px;
       padding: 3px;
-      background-color: var(--icon-bg-color);
+      background-color: hsl(var(--surface-2));
+      border: 1px solid hsl(var(--border-subtle));
       cursor: pointer;
       position: relative;
-      border-radius: 3px;
+      border-radius: var(--radius-sm);
       overflow: hidden;
+      transition: background-color var(--duration-fast) var(--ease-default),
+        border-color var(--duration-fast) var(--ease-default);
     }
     .handle {
       height: 8px;
@@ -101,7 +105,8 @@ export class ExplorerButton extends HTMLElement {
       position: fixed;
       left: 34px;
       top: 30%;
-      background: #E8E8E8;
+      background: hsl(var(--surface-2));
+      border: 1px solid hsl(var(--border-subtle));
       display: none;
       flex-wrap: wrap;
       flex-direction: row;
@@ -110,8 +115,8 @@ export class ExplorerButton extends HTMLElement {
     .menu-item {
       line-height: 1em;
       padding: 0.5em;
-      border: 1px solid #5a6162;
-      background: #E8E8E8;
+      border: 1px solid hsl(var(--border-default));
+      background: hsl(var(--surface-2));
       margin-bottom: -1px;
       white-space: nowrap;
     }

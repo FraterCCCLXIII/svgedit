@@ -40,8 +40,10 @@ class Dropdown extends ListComboBox {
         }
         ::slotted(*) {
           padding: 4px;
-          background: #E8E8E8;
-          border: 1px solid #5a6162;
+          background: hsl(var(--surface-2));
+          border: 1px solid hsl(var(--border-default));
+          color: hsl(var(--text-secondary));
+          border-radius: var(--radius-sm);
           width: 100%;
         }
         [part~="popup"] {

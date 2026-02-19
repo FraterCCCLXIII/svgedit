@@ -9,15 +9,17 @@ template.innerHTML = `
     padding: 0px;
   }
   elix-menu-button::part(menu) {
-    background-color: var(--icon-bg-color) !important;
-    color: #fff;
+    background-color: hsl(var(--surface-2)) !important;
+    color: hsl(var(--text-primary));
+    border: 1px solid hsl(var(--border-subtle));
+    border-radius: var(--radius-sm);
   }
   elix-menu-button::part(popup-toggle) {
     padding: 0.25em 0.30em !important
   }
   :host ::slotted([current]){
-    background-color: var(--icon-bg-color-hover) !important;
-    color: #fff;
+    background-color: hsl(var(--accent-primary) / 0.18) !important;
+    color: hsl(var(--text-primary));
   }
   :host ::slotted(*){
     padding: 0.25em 1.25em 0.25em 0.25em !important;

@@ -13,6 +13,7 @@ class LayersPanel {
   constructor (editor) {
     this.updateContextPanel = editor.topPanel.updateContextPanel.bind(editor.topPanel)
     this.editor = editor
+    this.inspectorWidth = 264
   }
 
   /**
@@ -48,6 +49,9 @@ class LayersPanel {
 
     template.innerHTML = LayersPanelHtml
     this.editor.$svgEditor.append(template.content.cloneNode(true))
+    this.$sidePanels = this.editor.$svgEditor.querySelector('#sidepanels')
+    this.initInspectorTabIcons()
+    this.initInspectorResizer()
     // layer menu added to DOM
     const menuMore = document.createElement('se-cmenu-layers')
     menuMore.setAttribute('id', 'se-cmenu-layers-more')
@@ -66,10 +70,164 @@ class LayersPanel {
     $click($id('layer_up'), () => this.moveLayer.bind(this)(-1))
     $click($id('layer_down'), () => this.moveLayer.bind(this)(1))
     $click($id('layer_rename'), this.layerRename.bind(this))
+    $click($id('layer_merge_down'), this.mergeLayer.bind(this))
+    $click($id('layer_merge_all'), () => {
+      this.editor.svgCanvas.mergeAllLayers()
+      this.updateContextPanel()
+      this.populateLayers()
+    })
     $id('se-cmenu-layers-more').addEventListener('change', this.lmenuFunc.bind(this))
     $id('se-cmenu-layers-list').addEventListener('change', (e) => { this.lmenuFunc(e) })
-    $click($id('sidepanel_handle'), () => this.toggleSidePanel())
+    this.initInspectorTabs()
+    this.initInspectorSections()
     this.toggleSidePanel(this.editor.configObj.curConfig.showlayers)
+  }
+
+  initInspectorResizer () {
+    const resizeHandle = this.$sidePanels?.querySelector('#sidepanel_resize_handle')
+    if (!resizeHandle) return
+    const root = this.editor.$svgEditor
+    const MIN_WIDTH = 220
+    const MAX_WIDTH = 540
+    const applyWidth = (value) => {
+      const nextWidth = Math.max(MIN_WIDTH, Math.min(MAX_WIDTH, value))
+      this.inspectorWidth = nextWidth
+      root.style.setProperty('--inspector-width', `${nextWidth}px`)
+    }
+    applyWidth(this.inspectorWidth)
+
+    let isResizing = false
+    const onPointerMove = (event) => {
+      if (!isResizing) return
+      const width = window.innerWidth - event.clientX
+      applyWidth(width)
+    }
+    const stopResizing = () => {
+      if (!isResizing) return
+      isResizing = false
+      document.body.style.cursor = ''
+      document.body.style.userSelect = ''
+      window.removeEventListener('pointermove', onPointerMove)
+      window.removeEventListener('pointerup', stopResizing)
+    }
+    resizeHandle.addEventListener('pointerdown', (event) => {
+      if (!this.editor.$svgEditor.classList.contains('open')) return
+      isResizing = true
+      document.body.style.cursor = 'ew-resize'
+      document.body.style.userSelect = 'none'
+      resizeHandle.setPointerCapture?.(event.pointerId)
+      window.addEventListener('pointermove', onPointerMove)
+      window.addEventListener('pointerup', stopResizing)
+    })
+  }
+
+  initInspectorTabIcons () {
+    const iconHolders = Array.from(this.$sidePanels?.querySelectorAll('.inspector-tab-icon[data-icon]') || [])
+    if (!iconHolders.length) return
+    iconHolders.forEach((holder) => {
+      const iconName = holder.getAttribute('data-icon')
+      holder.replaceChildren()
+      const icon = this.createInspectorTabIcon(iconName)
+      if (icon) holder.append(icon)
+    })
+  }
+
+  createInspectorTabIcon (iconName) {
+    const svgNs = 'http://www.w3.org/2000/svg'
+    const svg = document.createElementNS(svgNs, 'svg')
+    const attrs = {
+      width: '13',
+      height: '13',
+      viewBox: '0 0 24 24',
+      fill: 'none',
+      stroke: 'currentColor',
+      'stroke-width': '2',
+      'stroke-linecap': 'round',
+      'stroke-linejoin': 'round'
+    }
+    Object.entries(attrs).forEach(([key, value]) => svg.setAttribute(key, value))
+    const appendNode = (tagName, nodeAttrs) => {
+      const node = document.createElementNS(svgNs, tagName)
+      Object.entries(nodeAttrs).forEach(([key, value]) => node.setAttribute(key, value))
+      svg.append(node)
+    }
+
+    if (iconName === 'properties') {
+      appendNode('path', {
+        d: 'M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z'
+      })
+      appendNode('circle', {
+        cx: '12',
+        cy: '12',
+        r: '3'
+      })
+      return svg
+    }
+
+    if (iconName === 'appearance') {
+      const lines = [
+        { x1: '4', x2: '4', y1: '21', y2: '14' },
+        { x1: '4', x2: '4', y1: '10', y2: '3' },
+        { x1: '12', x2: '12', y1: '21', y2: '12' },
+        { x1: '12', x2: '12', y1: '8', y2: '3' },
+        { x1: '20', x2: '20', y1: '21', y2: '16' },
+        { x1: '20', x2: '20', y1: '12', y2: '3' },
+        { x1: '2', x2: '6', y1: '14', y2: '14' },
+        { x1: '10', x2: '14', y1: '8', y2: '8' },
+        { x1: '18', x2: '22', y1: '16', y2: '16' }
+      ]
+      lines.forEach((line) => appendNode('line', line))
+      return svg
+    }
+
+    if (iconName === 'layers') {
+      appendNode('path', { d: 'm12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z' })
+      appendNode('path', { d: 'm22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65' })
+      appendNode('path', { d: 'm22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65' })
+      return svg
+    }
+
+    return null
+  }
+
+  initInspectorTabs () {
+    const tabList = this.$sidePanels?.querySelector('#inspector_tablist') || this.$sidePanels?.querySelector('[role="tablist"]')
+    if (!tabList) return
+    const tabs = Array.from(tabList.querySelectorAll('[role="tab"]'))
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        this.setActiveInspectorTab(tab.id)
+      })
+    })
+    this.setActiveInspectorTab('tab-properties')
+  }
+
+  setActiveInspectorTab (activeTabId) {
+    const tabs = Array.from(this.$sidePanels?.querySelectorAll('[role="tab"]') || [])
+    tabs.forEach((tab) => {
+      const isActive = tab.id === activeTabId
+      tab.setAttribute('aria-selected', isActive ? 'true' : 'false')
+      tab.classList.toggle('is-active', isActive)
+      const panelId = tab.getAttribute('aria-controls')
+      if (!panelId) return
+      const panel = $id(panelId)
+      if (!panel) return
+      panel.classList.toggle('is-hidden', !isActive)
+    })
+  }
+
+  initInspectorSections () {
+    const sectionTriggers = Array.from(this.$sidePanels?.querySelectorAll('#panel-properties [data-section-toggle]') || [])
+    sectionTriggers.forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        const section = trigger.closest('.inspector-section')
+        const body = section?.querySelector('[data-section-body]')
+        if (!body) return
+        const isExpanded = trigger.getAttribute('aria-expanded') === 'true'
+        trigger.setAttribute('aria-expanded', isExpanded ? 'false' : 'true')
+        body.classList.toggle('is-collapsed', isExpanded)
+      })
+    })
   }
 
   toggleSidePanel (displayFlag) {
@@ -80,6 +238,12 @@ class LayersPanel {
     } else {
       this.editor.$svgEditor.classList.remove('open')
     }
+    this.editor.$svgEditor.style.setProperty('--inspector-width', `${this.inspectorWidth}px`)
+    document.dispatchEvent(new CustomEvent('inspectorToggled', {
+      detail: {
+        open: this.editor.$svgEditor.classList.contains('open')
+      }
+    }))
   }
 
   /**
@@ -275,6 +439,10 @@ class LayersPanel {
     }
     $id('selLayerNames').setAttribute('options', text)
     $id('selLayerNames').setAttribute('values', values)
+    const layerCount = $id('layer_count')
+    if (layerCount) {
+      layerCount.textContent = `${drawing.getNumLayers()} layers`
+    }
     // handle selection of layer
     const nelements = $id('layerlist').querySelectorAll('td.layername')
     Array.from(nelements).forEach(function (element) {
@@ -316,9 +484,14 @@ class LayersPanel {
     // if there were too few rows, let's add a few to make it not so lonely
     let num = 5 - $id('layerlist').querySelectorAll('tr.layer').length
     while (num-- > 0) {
-      // TODO: there must a better way to do this
+      // Keep list height stable without inline presentation styles.
       const tlayer = document.createElement('tr')
-      tlayer.innerHTML = '<td style="color:white">_</td><td/>'
+      tlayer.className = 'layer-placeholder'
+      const visCell = document.createElement('td')
+      visCell.textContent = '\u00A0'
+      const nameCell = document.createElement('td')
+      nameCell.textContent = '\u00A0'
+      tlayer.append(visCell, nameCell)
       layerlist.append(tlayer)
     }
     // run extension when layer panel is populated

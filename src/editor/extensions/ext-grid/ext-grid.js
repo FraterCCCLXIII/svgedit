@@ -164,7 +164,10 @@ export default {
         buttonTemplate.innerHTML = `
           <se-button id="view_grid" title="${title}" src="grid.svg"></se-button>
         `
-        $id('editor_panel').append(buttonTemplate.content.cloneNode(true))
+        const mount = $id('main_menu_view_group') || $id('editor_panel')
+        if (mount) {
+          mount.append(buttonTemplate.content.cloneNode(true))
+        }
         $click($id('view_grid'), () => {
           svgEditor.configObj.curConfig.showGrid = showGrid = !showGrid
           gridUpdate()

@@ -6,14 +6,24 @@ template.innerHTML = `
   <style>
   [aria-label="option"]{
     padding:0.25rem 0.125rem !important;
-    background-color: var(--icon-bg-color);
+    background-color: hsl(var(--surface-2));
+    color: hsl(var(--text-secondary));
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    transition: background-color var(--duration-fast) var(--ease-default),
+      color var(--duration-fast) var(--ease-default),
+      border-color var(--duration-fast) var(--ease-default);
   }
   [aria-label="option"]:hover{
-    background-color: var(--icon-bg-color-hover);
+    background-color: hsl(var(--surface-3));
+    color: hsl(var(--text-primary));
+    border-color: hsl(var(--border-default));
   }
 
   .selected {
-    background-color: var(--icon-bg-color-hover);
+    background-color: hsl(var(--accent-primary) / 0.18);
+    color: hsl(var(--text-primary));
+    border-color: hsl(var(--accent-primary));
   }
 
   </style>

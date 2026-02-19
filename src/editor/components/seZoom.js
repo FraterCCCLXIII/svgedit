@@ -4,7 +4,8 @@ template.innerHTML = `
   <style>
   input{
     border:unset;
-    background-color:var(--input-color);
+    background-color:hsl(var(--surface-2));
+    border: 1px solid hsl(var(--border-subtle));
     min-width:unset;
     width:40px;
     height:23px;
@@ -14,7 +15,9 @@ template.innerHTML = `
     margin: 2px 1px 0px 2px;
     box-sizing:border-box;
     text-align: center;
-    border-radius: 3px 0px 0px 3px;
+    border-radius: var(--radius-sm) 0px 0px var(--radius-sm);
+    color: hsl(var(--text-primary));
+    font-family: var(--font-mono);
   }
   #tool-wrapper{
     height:20px;
@@ -37,7 +40,7 @@ template.innerHTML = `
     font-size: 7px;
     border-left:solid 1px transparent;
     border-right:solid 1px transparent;
-    background-color:var(--input-color);
+    background-color:hsl(var(--surface-2));
   }
   #arrow-up{
     height:9px;
@@ -50,12 +53,12 @@ template.innerHTML = `
   @keyframes hover-arrows {
     from {
       background: transparent;
-      color: var(--icon-bg-color-hover);
+      color: hsl(var(--text-secondary));
     }
 
     to {
-      background: var(--icon-bg-color-hover);
-      color: var(--orange-color);
+      background: hsl(var(--surface-3));
+      color: hsl(var(--accent-primary));
     }
   }
   #arrow-up:hover, #arrow-down:hover {
@@ -67,8 +70,10 @@ template.innerHTML = `
     display: flex;
     align-items: center;
     justify-content: center;
-    background-color:var(--input-color);
-    border-radius: 0px 3px 3px 0px;
+    background-color:hsl(var(--surface-2));
+    border: 1px solid hsl(var(--border-subtle));
+    border-left: none;
+    border-radius: 0px var(--radius-sm) var(--radius-sm) 0px;
     margin: 2px 5px 0px 1px;
   }
   #down > img {
@@ -78,17 +83,17 @@ template.innerHTML = `
     position:fixed
     display:flex;
     flex-direction:column;
-    background-color:var(--icon-bg-color);
-    border:solid 1px white;
+    background-color:hsl(var(--surface-2));
+    border:solid 1px hsl(var(--border-subtle));
     box-shadow:0 0px 10px rgb(0 0 0 / 50%);
   }
   ::slotted(*) {
     margin:2px;
     padding:3px;
-    color:white;
+    color:hsl(var(--text-primary));
   }
   ::slotted(*:hover) {
-    background-color: rgb(43, 60, 69);
+    background-color: hsl(var(--surface-3));
   }
   </style>
   <div id="tool-wrapper">

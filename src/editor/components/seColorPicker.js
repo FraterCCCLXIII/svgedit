@@ -418,7 +418,7 @@ input.jGraduate_Ok {
   float: left;
   height: 16px;
   width: 16px;
-  border: 1px solid var(--border-color);
+  border: 1px solid hsl(var(--border-strong));
   cursor: pointer;
   margin: 4px 4px 4px 30px;
 }
@@ -621,10 +621,11 @@ div.jGraduate_Slider img {
     background-color: darkgrey;
   }
   #picker {
-    background: var(--input-color);
+    background: hsl(var(--surface-2));
+    border: 1px solid hsl(var(--border-subtle));
     height: 23px;
     line-height: 23px;
-    border-radius: 3px;
+    border-radius: var(--radius-sm);
     width: 52px;
     display: flex;
     align-items: center;

@@ -1,26 +1,120 @@
-<div id="sidepanels">
-    <se-text id="sidepanel_handle" title="ui.panel_action" text="ui.panel"></se-text>
+<aside id="sidepanels" aria-label="Right panel">
+    <div id="sidepanel_resize_handle" aria-hidden="true"></div>
+    <div id="inspector_tablist" role="tablist" aria-label="Panel tabs" class="inspector-tablist">
+        <button role="tab" id="tab-properties" aria-controls="panel-properties" aria-selected="true" class="inspector-tab is-active">
+            <span aria-hidden="true" class="inspector-tab-icon" data-icon="properties"></span>
+            <span>Properties</span>
+        </button>
+        <button role="tab" id="tab-appearance" aria-controls="panel-appearance" aria-selected="false" class="inspector-tab">
+            <span aria-hidden="true" class="inspector-tab-icon" data-icon="appearance"></span>
+            <span>Appearance</span>
+        </button>
+        <button role="tab" id="tab-layers" aria-controls="panel-layers" aria-selected="false" class="inspector-tab">
+            <span aria-hidden="true" class="inspector-tab-icon" data-icon="layers"></span>
+            <span>Layers</span>
+        </button>
+    </div>
+
     <div id="sidepanel_content">
-        <div id="layerpanel">
-            <se-text id="layersLabel" text="layers.layers"></se-text>
-            <fieldset id="layerbuttons">
-                <se-button id="layer_new" title="layers.new" size="small" src="new.svg"></se-button>
-                <se-button id="layer_delete" title="layers.del" size="small" src="delete.svg"></se-button>
-                <se-button id="layer_rename" title="layers.rename" size="small" src="text.svg"></se-button>
-                <se-button id="layer_up" title="layers.move_up" size="small" src="go_up.svg"></se-button>
-                <se-button id="layer_down" title="layers.move_down" size="small" src="go_down.svg"></se-button>
-                <se-button id="layer_moreopts" title="common.more_opts" size="small" src="context_menu.svg">
-                </se-button>
-            </fieldset>
-            <table id="layerlist">
-                <tr class="layer">
-                    <td class="layervis"></td>
-                    <td class="layername">Layer 1</td>
-                </tr>
-            </table>
-            <se-select id="selLayerNames" title="layers.move_selected" label="layers.move_elems_to" options="Layer 1"
-                values="layer1" value="layer1" disabled="disabled">
-            </se-select>
+        <div role="tabpanel" id="panel-properties" aria-labelledby="tab-properties" class="inspector-panel">
+            <div class="inspector-empty-state">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                    <path d="M9 9h6M9 12h6M9 15h4"></path>
+                </svg>
+                <span>No element selected</span>
+            </div>
+
+            <section class="inspector-section">
+                <button class="inspector-section-header" type="button" aria-expanded="true" data-section-toggle>
+                    <span>Transform</span>
+                    <span class="section-chevron" aria-hidden="true"></span>
+                </button>
+                <div class="inspector-section-body" data-section-body>
+                    <div class="inspector-grid">
+                        <label class="inspector-row"><span class="label-micro">X</span><span class="inspector-input-wrap"><input class="inspector-input" type="number" value="0"><span class="inspector-unit">px</span></span></label>
+                        <label class="inspector-row"><span class="label-micro">Y</span><span class="inspector-input-wrap"><input class="inspector-input" type="number" value="0"><span class="inspector-unit">px</span></span></label>
+                        <label class="inspector-row"><span class="label-micro">W</span><span class="inspector-input-wrap"><input class="inspector-input" type="number" value="100"><span class="inspector-unit">px</span></span></label>
+                        <label class="inspector-row"><span class="label-micro">H</span><span class="inspector-input-wrap"><input class="inspector-input" type="number" value="100"><span class="inspector-unit">px</span></span></label>
+                        <label class="inspector-row"><span class="label-micro">Rotation</span><span class="inspector-input-wrap"><input class="inspector-input" type="number" value="0"><span class="inspector-unit">°</span></span></label>
+                        <label class="inspector-row"><span class="label-micro">Opacity</span><span class="inspector-input-wrap"><input class="inspector-input" type="number" min="0" max="100" value="100"><span class="inspector-unit">%</span></span></label>
+                    </div>
+                </div>
+            </section>
+
+            <section class="inspector-section">
+                <button class="inspector-section-header" type="button" aria-expanded="true" data-section-toggle>
+                    <span>Fill</span>
+                    <span class="section-chevron" aria-hidden="true"></span>
+                </button>
+                <div class="inspector-section-body" data-section-body>
+                    <label class="inspector-row"><span class="label-micro">Color</span><span class="inspector-color-row"><button type="button" class="inspector-color-swatch" aria-label="Fill color"></button><input type="color" aria-label="Fill color picker" value="#888888"></span></label>
+                    <label class="inspector-row"><span class="label-micro">Type</span><select class="inspector-input"><option value="none">None</option><option value="solid" selected>Solid</option><option value="linear">Linear Gradient</option><option value="radial">Radial Gradient</option></select></label>
+                </div>
+            </section>
+
+            <section class="inspector-section">
+                <button class="inspector-section-header" type="button" aria-expanded="true" data-section-toggle>
+                    <span>Stroke</span>
+                    <span class="section-chevron" aria-hidden="true"></span>
+                </button>
+                <div class="inspector-section-body" data-section-body>
+                    <label class="inspector-row"><span class="label-micro">Color</span><span class="inspector-color-row"><button type="button" class="inspector-color-swatch" aria-label="Stroke color"></button><input type="color" aria-label="Stroke color picker" value="#888888"></span></label>
+                    <label class="inspector-row"><span class="label-micro">Width</span><span class="inspector-input-wrap"><input class="inspector-input" type="number" min="0" value="1"><span class="inspector-unit">px</span></span></label>
+                    <label class="inspector-row"><span class="label-micro">Style</span><select class="inspector-input"><option value="solid" selected>Solid</option><option value="dashed">Dashed</option><option value="dotted">Dotted</option></select></label>
+                    <label class="inspector-row"><span class="label-micro">Join</span><select class="inspector-input"><option value="miter" selected>Miter</option><option value="round">Round</option><option value="bevel">Bevel</option></select></label>
+                    <label class="inspector-row"><span class="label-micro">Cap</span><select class="inspector-input"><option value="butt" selected>Butt</option><option value="round">Round</option><option value="square">Square</option></select></label>
+                </div>
+            </section>
+
+            <section class="inspector-section">
+                <button class="inspector-section-header" type="button" aria-expanded="false" data-section-toggle>
+                    <span>Text</span>
+                    <span class="section-chevron" aria-hidden="true"></span>
+                </button>
+                <div class="inspector-section-body is-collapsed" data-section-body></div>
+            </section>
+
+            <section class="inspector-section">
+                <button class="inspector-section-header" type="button" aria-expanded="false" data-section-toggle>
+                    <span>Element</span>
+                    <span class="section-chevron" aria-hidden="true"></span>
+                </button>
+                <div class="inspector-section-body is-collapsed" data-section-body></div>
+            </section>
+        </div>
+
+        <div role="tabpanel" id="panel-appearance" aria-labelledby="tab-appearance" class="inspector-panel is-hidden">
+            <div class="inspector-empty-state">
+                <span>Appearance controls coming next</span>
+            </div>
+        </div>
+
+        <div role="tabpanel" id="panel-layers" aria-labelledby="tab-layers" class="inspector-panel is-hidden">
+            <div id="layerpanel">
+                <div class="layers-toolbar">
+                    <fieldset id="layerbuttons">
+                        <se-button id="layer_new" title="layers.new" size="small" src="new.svg"></se-button>
+                        <se-button id="layer_delete" title="layers.del" size="small" src="delete.svg"></se-button>
+                        <se-button id="layer_rename" title="layers.rename" size="small" src="text.svg"></se-button>
+                        <se-button id="layer_up" title="layers.move_up" size="small" src="go_up.svg"></se-button>
+                        <se-button id="layer_down" title="layers.move_down" size="small" src="go_down.svg"></se-button>
+                        <se-button id="layer_moreopts" title="common.more_opts" size="small" src="context_menu.svg"></se-button>
+                    </fieldset>
+                    <span id="layer_count" class="layers-count">0 layers</span>
+                </div>
+                <table id="layerlist">
+                    <tr class="layer">
+                        <td class="layervis"></td>
+                        <td class="layername">Layer 1</td>
+                    </tr>
+                </table>
+                <se-select id="selLayerNames" title="layers.move_selected" label="layers.move_elems_to" options="Layer 1" values="layer1" value="layer1" disabled="disabled"></se-select>
+                <div class="layers-footer">
+                    <button id="layer_merge_down" type="button" class="layers-footer-btn">Merge Down</button>
+                    <button id="layer_merge_all" type="button" class="layers-footer-btn">Merge All</button>
+                </div>
+            </div>
         </div>
     </div>
-</div>
+</aside>

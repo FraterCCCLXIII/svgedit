@@ -19,12 +19,23 @@ template.innerHTML = `
     right: -4px;
     position: relative;
     margin-right: 4px;
-    color: #fff;
+    color: hsl(var(--text-secondary));
+    font-family: var(--font-ui);
+    font-size: var(--text-sm);
   }
   elix-input {
-    background-color: var(--input-color);
-    border-radius: 3px;
+    background-color: hsl(var(--surface-2));
+    border: 1px solid hsl(var(--border-subtle));
+    border-radius: var(--radius-sm);
     height: 24px;
+    color: hsl(var(--text-primary));
+    font-family: var(--font-mono);
+    transition: border-color var(--duration-fast) var(--ease-default),
+      background-color var(--duration-fast) var(--ease-default);
+  }
+  elix-input:focus-within {
+    border-color: hsl(var(--accent-primary));
+    background-color: hsl(var(--surface-3));
   }
   </style>
   <div>

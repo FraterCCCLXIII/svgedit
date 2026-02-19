@@ -4,13 +4,34 @@ template.innerHTML = `
 <style>
 select {
   margin-top: 8px;
-  background-color: var(--input-color);
+  background-color: hsl(var(--surface-2));
+  border: 1px solid hsl(var(--border-subtle));
+  border-radius: var(--radius-sm);
+  color: hsl(var(--text-primary));
   appearance: none;
   outline: none;
-  padding: 3px;
+  padding: 3px 20px 3px 6px;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  transition: border-color var(--duration-fast) var(--ease-default),
+    background-color var(--duration-fast) var(--ease-default);
+}
+select:hover:not([disabled]) {
+  background-color: hsl(var(--surface-3));
+}
+select:focus {
+  border-color: hsl(var(--accent-primary));
+  background-color: hsl(var(--surface-3));
+}
+select[disabled] {
+  opacity: 0.45;
+  cursor: default;
 }
 label {
   margin-left: 2px;
+  color: hsl(var(--text-secondary));
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
 }
 ::slotted(*) {
   padding:0;

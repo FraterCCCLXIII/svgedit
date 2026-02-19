@@ -969,6 +969,7 @@ class TopPanel {
     $id('tool_link_url').setAttribute('title', i18next.t('tools.set_link_url'))
     // register action to top panel buttons
     $click($id('tool_source'), this.showSourceEditor.bind(this))
+    $click($id('tool_toggle_inspector'), this.toggleInspectorPanel.bind(this))
     $click($id('tool_wireframe'), this.clickWireframe.bind(this))
     $click($id('tool_undo'), this.clickUndo.bind(this))
     $click($id('tool_redo'), this.clickRedo.bind(this))
@@ -1070,6 +1071,23 @@ class TopPanel {
     ].forEach(attrId =>
       $id(attrId).addEventListener('change', this.attrChanger.bind(this))
     )
+    document.addEventListener('inspectorToggled', () => {
+      this.syncInspectorToggleState()
+    })
+    this.syncInspectorToggleState()
+  }
+
+  toggleInspectorPanel () {
+    this.editor.layersPanel.toggleSidePanel()
+    this.syncInspectorToggleState()
+  }
+
+  syncInspectorToggleState () {
+    const toggleButton = $id('tool_toggle_inspector')
+    if (!toggleButton || !this.editor.$svgEditor) {
+      return
+    }
+    toggleButton.pressed = this.editor.$svgEditor.classList.contains('open')
   }
 }
 

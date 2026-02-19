@@ -18,8 +18,10 @@ class SePlainBorderButton extends PlainButton {
       fragmentFrom.html`
         <style>
           [part~="button"] {
-            background: var(--main-bg-color);
-            border: 1px solid #ccc;
+            background: hsl(var(--surface-2));
+            border: 1px solid hsl(var(--border-subtle));
+            color: hsl(var(--text-primary));
+            border-radius: var(--radius-sm);
           }
         </style>
       `

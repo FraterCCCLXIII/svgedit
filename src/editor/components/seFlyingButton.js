@@ -46,17 +46,9 @@ export class FlyingButton extends HTMLElement {
         :host {
           position:relative;
         }
-        @keyframes btnHover {
-          from {
-            background-color: transparent;
-          }
-
-          to {
-            background-color: var(--icon-bg-color-hover);
-          }
-        }
         .overall .menu-button:hover {
-          animation: btnHover 0.2s forwards;
+          background-color: hsl(var(--surface-3));
+          border-color: hsl(var(--border-default));
         }
         img {
           border: none;
@@ -65,25 +57,30 @@ export class FlyingButton extends HTMLElement {
         }
         .overall.pressed .button-icon,
         .overall.pressed .handle {
-          background-color: var(--icon-bg-color-hover) !important;
+          background-color: hsl(var(--accent-primary) / 0.18) !important;
         }
         .overall.pressed .menu-button {
-          background-color: var(--icon-bg-color-hover) !important;
+          background-color: hsl(var(--accent-primary) / 0.18) !important;
+          border-color: hsl(var(--accent-primary));
         }
         .disabled {
           opacity: 0.3;
           cursor: default;
+          pointer-events: none;
         }
         .menu-button {
           height: 24px;
           width: 24px;
           margin: 2px 1px 4px;
           padding: 3px;
-          background-color: var(--icon-bg-color);
+          background-color: hsl(var(--surface-2));
+          border: 1px solid hsl(var(--border-subtle));
           cursor: pointer;
           position: relative;
-          border-radius: 3px;
+          border-radius: var(--radius-sm);
           overflow: hidden;
+          transition: background-color var(--duration-fast) var(--ease-default),
+            border-color var(--duration-fast) var(--ease-default);
         }
         .handle {
           height: 8px;

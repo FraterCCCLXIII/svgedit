@@ -3,43 +3,107 @@
 ——————————————————————————————————————*/
 
   #ruler_corner {
-    background: var(--ruler-color);
+    background: hsl(var(--surface-0));
     grid-area: corner;
     width: 15px;
     height: 15px;
     overflow: hidden;
+    border-right: 1px solid hsl(var(--border-subtle));
+    border-bottom: 1px solid hsl(var(--border-subtle));
   }
 
   #ruler_x {
-    background: var(--ruler-color);
+    background: hsl(var(--surface-0));
     grid-area: rulerX;
     height: 15px;
-    border-bottom: 1px solid;
-    border-left: 1px solid #777;
+    border-bottom: 1px solid hsl(var(--border-subtle));
+    border-left: 1px solid hsl(var(--border-subtle));
     overflow: hidden;
   }
 
   #ruler_y {
-    background: var(--ruler-color);
+    background: hsl(var(--surface-0));
     grid-area: rulerY;
     width: 15px;
-    border-right: 1px solid;
-    border-top: 1px solid #777;
+    border-right: 1px solid hsl(var(--border-subtle));
+    border-top: 1px solid hsl(var(--border-subtle));
     overflow: hidden;
   }
 
-  #ruler_x canvas {
-    float: left;
+  .ruler-scroll {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    height: 100%;
   }
+
+  .ruler-track {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    font-family: var(--font-ui);
+    font-size: 9px;
+    color: hsl(var(--text-muted));
+  }
+
+  .ruler-tick {
+    position: absolute;
+    background: hsl(var(--border-strong));
+  }
+
+  .ruler-x .ruler-tick-major {
+    width: 1px;
+    height: 15px;
+    top: 0;
+  }
+
+  .ruler-x .ruler-tick-minor {
+    width: 1px;
+    top: 5px;
+  }
+
+  .ruler-y .ruler-tick-major {
+    height: 1px;
+    width: 15px;
+    left: 0;
+  }
+
+  .ruler-y .ruler-tick-minor {
+    height: 1px;
+    left: 5px;
+  }
+
+  .ruler-label {
+    position: absolute;
+    color: hsl(var(--text-muted));
+    user-select: none;
+    pointer-events: none;
+    line-height: 1;
+    white-space: nowrap;
+    transform: translateZ(0);
+    text-rendering: optimizeLegibility;
+  }
+
+  .ruler-x .ruler-label {
+    top: 2px;
+    left: 2px;
+  }
+
+  .ruler-y .ruler-label {
+    left: 1px;
+    transform-origin: left top;
+    transform: rotate(-90deg) translateX(-13px) translateZ(0);
+  }
+
 </style>
 <div id="ruler_corner"></div>
 <div id="ruler_x">
-  <div>
-    <canvas height="15"></canvas>
+  <div class="ruler-scroll ruler-x">
+    <div id="ruler_x_track" class="ruler-track"></div>
   </div>
 </div>
 <div id="ruler_y">
-  <div>
-    <canvas width="15"></canvas>
+  <div class="ruler-scroll ruler-y">
+    <div id="ruler_y_track" class="ruler-track"></div>
   </div>
 </div>

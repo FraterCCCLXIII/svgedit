@@ -7,14 +7,21 @@ template.innerHTML = `
 #select-container {
   margin-top: 10px;
   display: inline-block;
+  background-color: hsl(var(--surface-2));
+  border: 1px solid hsl(var(--border-subtle));
+  border-radius: var(--radius-sm);
+  color: hsl(var(--text-primary));
+  transition: background-color var(--duration-fast) var(--ease-default),
+    border-color var(--duration-fast) var(--ease-default);
 }
 
 #select-container:hover {
-  background-color: var(--icon-bg-color-hover);
+  background-color: hsl(var(--surface-3));
+  border-color: hsl(var(--border-default));
 }
 
 #select-container::part(value) {
-  background-color: var(--main-bg-color);
+  background-color: hsl(var(--surface-2));
 }
 
 #select-container::part(popup-toggle) {
@@ -31,6 +38,11 @@ template.innerHTML = `
 
 #options-container {
   position: fixed;
+  background-color: hsl(var(--surface-2));
+  border: 1px solid hsl(var(--border-subtle));
+  border-radius: var(--radius-sm);
+  box-shadow: 0 4px 12px hsl(220 16% 2% / 0.7);
+  z-index: 12;
 }
 
 </style>

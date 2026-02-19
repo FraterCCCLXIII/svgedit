@@ -20,6 +20,35 @@ class MainMenu {
     this.editor.exportWindowCt = 0
   }
 
+  migrateToolbarButtonsIntoMainMenu () {
+    const moveButton = (buttonId, targetId) => {
+      const button = $id(buttonId)
+      const target = $id(targetId)
+      if (!button || !target || button.parentNode === target) return
+      target.append(button)
+    }
+
+    const moveGroups = () => {
+      ;['tool_source', 'tool_wireframe', 'view_grid', 'tool_layerView'].forEach((id) => {
+        moveButton(id, 'main_menu_view_group')
+      })
+      ;['tool_undo', 'tool_redo'].forEach((id) => {
+        moveButton(id, 'main_menu_edit_group')
+      })
+    }
+
+    moveGroups()
+    const $editorPanel = $id('editor_panel')
+    const $historyPanel = $id('history_panel')
+    if ($editorPanel) $editorPanel.style.display = 'none'
+    if ($historyPanel) $historyPanel.style.display = 'none'
+    if (!$editorPanel) return
+    const observer = new MutationObserver(() => {
+      moveGroups()
+    })
+    observer.observe($editorPanel, { childList: true })
+  }
+
   /**
    *
    * @returns {void}
@@ -231,8 +260,17 @@ class MainMenu {
         <se-menu-item id="tool_docprops" label="tools.docprops" shortcut="shift+D" src="docprop.svg"></se-menu-item>
         <se-menu-item id="tool_editor_prefs" label="config.editor_prefs" src="editPref.svg"></se-menu-item>
         <se-menu-item id="tool_editor_homepage" label="tools.editor_homepage" src="logo.svg"></se-menu-item>
+        <details class="main-menu-submenu" open>
+          <summary>View</summary>
+          <div id="main_menu_view_group" class="main-menu-submenu-tools"></div>
+        </details>
+        <details class="main-menu-submenu" open>
+          <summary>Edit</summary>
+          <div id="main_menu_edit_group" class="main-menu-submenu-tools"></div>
+        </details>
     </se-menu>`
     this.editor.$svgEditor.append(template.content.cloneNode(true))
+    this.migrateToolbarButtonsIntoMainMenu()
 
     // register action to main menu entries
     /**

@@ -77,7 +77,10 @@ export default {
         const key = `${name}:buttons.0.key`
         buttonTemplate.innerHTML = `
       <se-button id="tool_layerView" title="${title}" shortcut="${key}" src="layer_view.svg"></se-button>`
-        $id('editor_panel').append(buttonTemplate.content.cloneNode(true))
+        const mount = $id('main_menu_view_group') || $id('editor_panel')
+        if (mount) {
+          mount.append(buttonTemplate.content.cloneNode(true))
+        }
         $click($id('tool_layerView'), clickLayerView.bind(this))
       }
     }
