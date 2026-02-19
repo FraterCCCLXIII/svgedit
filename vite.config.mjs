@@ -55,7 +55,7 @@ export default defineConfig({
       istanbul({
         include: ['src/editor/**', 'packages/svgcanvas/**'],
         exclude: ['node_modules', 'dist', 'packages/**/dist'],
-        extension: ['.js'],
+        extension: ['.js', '.ts', '.tsx'],
         forceBuildInstrument: true
       }),
     {

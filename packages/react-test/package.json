@@ -17,7 +17,9 @@
   },
   "standard": {
     "ignore": [
-      "dist"
+      "dist",
+      "**/*.ts",
+      "**/*.tsx"
     ],
     "globals": [
       "cy",
