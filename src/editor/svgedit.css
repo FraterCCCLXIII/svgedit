@@ -37,7 +37,7 @@
 
 .svg_editor {
   display: grid;
-  grid-template-rows: minmax(var(--top-toolbar-min-height), auto) 15px 1fr 40px;
+  grid-template-rows: minmax(var(--top-toolbar-min-height), auto) 15px 1fr 0;
   grid-template-columns: 40px 15px 50px 1fr 0;
   grid-template-areas:
     "main main   main top top"
@@ -87,11 +87,70 @@
 
 #workarea {
   grid-area: workarea;
+  position: relative;
   background-color: #A0A0A0;
   border: 1px solid var(--border-color);
   overflow: auto;
   text-align: center;
   scrollbar-width: thin;
+}
+
+#tool-wrapper {
+  grid-area: workarea;
+  align-self: end;
+  justify-self: start;
+  margin: 0 0 12px 12px;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 4px 6px;
+  border: 1px solid hsl(var(--border-subtle));
+  border-radius: var(--radius-sm);
+  background: hsl(var(--surface-1));
+  box-shadow: 0 6px 16px hsl(0 0% 0% / 0.35);
+  pointer-events: auto;
+  transform: none;
+}
+
+#tool-wrapper #zoom {
+  width: 44px;
+}
+
+#tool-wrapper input {
+  width: 52px;
+  height: 22px;
+  border: 1px solid hsl(var(--border-subtle));
+  border-radius: 3px;
+  background: hsl(var(--surface-2));
+  color: hsl(var(--text-primary));
+  padding: 0 6px;
+  font-size: var(--text-sm);
+}
+
+#spinner {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+  font-size: 10px;
+  color: hsl(var(--text-secondary));
+  user-select: none;
+}
+
+#arrow-up,
+#arrow-down {
+  height: 10px;
+  display: flex;
+  align-items: center;
+}
+
+#down {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
 }
 
 #svgcanvas {
@@ -543,11 +602,15 @@ hr {
 
 #main_button {
   grid-area: main;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   color: #fff;
-  border-radius: 3px;
-  padding-block: 2px;
-  padding-left: 3px;
-  height: 34px;
+  border-radius: 0;
+  padding: 0;
+  height: auto;
+  min-height: 0;
+  background: transparent;
 }
 
 #main_icon {
@@ -752,6 +815,10 @@ hr {
   /* Firefox */
 }
 
+#tools_bottom.is-empty {
+  display: none;
+}
+
 #tools_bottom::-webkit-scrollbar {
   /* Chrome, Edge, and Safari */
   width: 3px;
@@ -778,7 +845,7 @@ hr {
   align-items: center;
   gap: 2px;
   width: 44px;
-  padding: 6px 4px;
+  padding: 6px;
   margin-left: 0;
   margin-right: 0;
   background-color: hsl(var(--surface-1));
@@ -791,6 +858,66 @@ hr {
 
 #tools_left > * {
   flex: 0 0 auto;
+}
+
+#left_fillstroke_switcher {
+  width: 36px;
+  height: 36px;
+  margin-top: 6px;
+  margin-bottom: 4px;
+  position: relative;
+}
+
+.left-fillstroke-btn {
+  position: absolute;
+  width: 23px;
+  height: 23px;
+  border: 1px solid hsl(var(--border-strong));
+  background: hsl(var(--surface-2));
+  padding: 2px;
+  cursor: pointer;
+  border-radius: 2px;
+}
+
+.left-fillstroke-btn:focus-visible {
+  outline: 2px solid hsl(var(--accent-primary));
+  outline-offset: 1px;
+}
+
+#left_fill_btn {
+  top: 0;
+  left: 0;
+  z-index: 2;
+}
+
+#left_stroke_btn {
+  top: 12px;
+  left: 12px;
+  z-index: 1;
+}
+
+.left-fillstroke-btn.is-active {
+  border-color: hsl(var(--accent-primary));
+  box-shadow: 0 0 0 1px hsl(var(--accent-primary) / 0.25);
+}
+
+.left-fillstroke-swatch {
+  width: 100%;
+  height: 100%;
+  display: block;
+  position: relative;
+}
+
+.left-fillstroke-swatch.is-none::after {
+  content: '';
+  position: absolute;
+  left: -2px;
+  top: 8px;
+  width: 21px;
+  height: 2px;
+  background: #e83b3b;
+  transform: rotate(-45deg);
+  transform-origin: center;
 }
 
 #tools_left.vc-tool-rail {
@@ -815,6 +942,10 @@ hr {
   background: hsl(var(--surface-2));
 }
 
+#workarea::-webkit-scrollbar-track {
+  background: transparent;
+}
+
 #workarea::-webkit-scrollbar-thumb,
 .inspector-panel::-webkit-scrollbar-thumb,
 #layerlist::-webkit-scrollbar-thumb {
@@ -837,6 +968,32 @@ hr {
 #tools_left::-webkit-scrollbar-thumb,
 #tools_bottom::-webkit-scrollbar-thumb {
   background-color: hsl(var(--border-strong));
+}
+
+.inspector-control-slot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+}
+
+#inspector_fill_slot se-colorpicker,
+#inspector_stroke_slot se-colorpicker {
+  width: 100%;
+}
+
+#inspector_stroke_slot se-spin-input {
+  min-width: 80px;
+}
+
+#inspector_stroke_slot se-select,
+#inspector_stroke_slot se-list {
+  margin-bottom: 0;
+}
+
+#inspector_palette_slot {
+  padding-top: 4px;
 }
 
 /* End scrollbar styling */

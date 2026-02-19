@@ -320,6 +320,7 @@ class Editor extends EditorStartup {
     this.topPanel = new TopPanel(this)
     this.layersPanel = new LayersPanel(this)
     this.mainMenu = new MainMenu(this)
+    this.activePaint = 'fill'
     // makes svgEditor accessible as a global variable
     window.svgEditor = this
   } // end Constructor
@@ -630,7 +631,7 @@ class Editor extends EditorStartup {
     }
     if (this.configObj.curConfig.showRulers) {
       this.rulers.updateRulers(cnvs, zoom)
-      workarea.scroll()
+      this.rulers.manageScroll()
     }
 
     if (

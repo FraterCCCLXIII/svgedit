@@ -294,6 +294,9 @@ class EditorStartup {
 
       this.workarea.scrollLeft -= (evt.clientX - lastX)
       this.workarea.scrollTop -= (evt.clientY - lastY)
+      if (this.configObj.curConfig.showRulers) {
+        this.rulers.manageScroll()
+      }
 
       lastX = evt.clientX
       lastY = evt.clientY
@@ -306,6 +309,9 @@ class EditorStartup {
 
       this.workarea.scrollLeft -= (evt.clientX - lastX)
       this.workarea.scrollTop -= (evt.clientY - lastY)
+      if (this.configObj.curConfig.showRulers) {
+        this.rulers.manageScroll()
+      }
 
       lastX = evt.clientX
       lastY = evt.clientY

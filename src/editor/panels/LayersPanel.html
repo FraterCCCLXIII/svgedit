@@ -37,7 +37,7 @@
                         <label class="inspector-row"><span class="label-micro">W</span><span class="inspector-input-wrap"><input class="inspector-input" type="number" value="100"><span class="inspector-unit">px</span></span></label>
                         <label class="inspector-row"><span class="label-micro">H</span><span class="inspector-input-wrap"><input class="inspector-input" type="number" value="100"><span class="inspector-unit">px</span></span></label>
                         <label class="inspector-row"><span class="label-micro">Rotation</span><span class="inspector-input-wrap"><input class="inspector-input" type="number" value="0"><span class="inspector-unit">°</span></span></label>
-                        <label class="inspector-row"><span class="label-micro">Opacity</span><span class="inspector-input-wrap"><input class="inspector-input" type="number" min="0" max="100" value="100"><span class="inspector-unit">%</span></span></label>
+                        <div id="inspector_opacity_slot" class="inspector-control-slot"></div>
                     </div>
                 </div>
             </section>
@@ -48,8 +48,7 @@
                     <span class="section-chevron" aria-hidden="true"></span>
                 </button>
                 <div class="inspector-section-body" data-section-body>
-                    <label class="inspector-row"><span class="label-micro">Color</span><span class="inspector-color-row"><button type="button" class="inspector-color-swatch" aria-label="Fill color"></button><input type="color" aria-label="Fill color picker" value="#888888"></span></label>
-                    <label class="inspector-row"><span class="label-micro">Type</span><select class="inspector-input"><option value="none">None</option><option value="solid" selected>Solid</option><option value="linear">Linear Gradient</option><option value="radial">Radial Gradient</option></select></label>
+                    <div id="inspector_fill_slot" class="inspector-control-slot"></div>
                 </div>
             </section>
 
@@ -59,11 +58,7 @@
                     <span class="section-chevron" aria-hidden="true"></span>
                 </button>
                 <div class="inspector-section-body" data-section-body>
-                    <label class="inspector-row"><span class="label-micro">Color</span><span class="inspector-color-row"><button type="button" class="inspector-color-swatch" aria-label="Stroke color"></button><input type="color" aria-label="Stroke color picker" value="#888888"></span></label>
-                    <label class="inspector-row"><span class="label-micro">Width</span><span class="inspector-input-wrap"><input class="inspector-input" type="number" min="0" value="1"><span class="inspector-unit">px</span></span></label>
-                    <label class="inspector-row"><span class="label-micro">Style</span><select class="inspector-input"><option value="solid" selected>Solid</option><option value="dashed">Dashed</option><option value="dotted">Dotted</option></select></label>
-                    <label class="inspector-row"><span class="label-micro">Join</span><select class="inspector-input"><option value="miter" selected>Miter</option><option value="round">Round</option><option value="bevel">Bevel</option></select></label>
-                    <label class="inspector-row"><span class="label-micro">Cap</span><select class="inspector-input"><option value="butt" selected>Butt</option><option value="round">Round</option><option value="square">Square</option></select></label>
+                    <div id="inspector_stroke_slot" class="inspector-control-slot"></div>
                 </div>
             </section>
 
@@ -85,8 +80,8 @@
         </div>
 
         <div role="tabpanel" id="panel-appearance" aria-labelledby="tab-appearance" class="inspector-panel is-hidden">
-            <div class="inspector-empty-state">
-                <span>Appearance controls coming next</span>
+            <div class="inspector-section-body">
+                <div id="inspector_palette_slot" class="inspector-control-slot"></div>
             </div>
         </div>
 

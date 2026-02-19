@@ -48,8 +48,16 @@ class Rulers {
    * @type {Module}
   */
   manageScroll () {
-    if (this.rulerX) this.rulerX.scrollLeft = this.editor.workarea.scrollLeft
-    if (this.rulerY) this.rulerY.scrollTop = this.editor.workarea.scrollTop
+    const { scrollLeft, scrollTop } = this.editor.workarea
+    if (this.rulerXTrack) {
+      this.rulerXTrack.style.transform = `translateX(${-scrollLeft}px)`
+    }
+    if (this.rulerYTrack) {
+      this.rulerYTrack.style.transform = `translateY(${-scrollTop}px)`
+    }
+    // Keep legacy properties in sync for compatibility with older ruler DOM/CSS.
+    if (this.rulerX) this.rulerX.scrollLeft = scrollLeft
+    if (this.rulerY) this.rulerY.scrollTop = scrollTop
   }
 
   /**
@@ -160,6 +168,7 @@ class Rulers {
       }
       track.append(fragment)
     }
+    this.manageScroll()
   }
 }
 

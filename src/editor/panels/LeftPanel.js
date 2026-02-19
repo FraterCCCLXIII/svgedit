@@ -194,6 +194,61 @@ class LeftPanel {
   }
 
   /**
+   * @returns {void}
+   */
+  updateFillStrokeSwatches () {
+    const fillSwatch = $id('left_fill_swatch')
+    const strokeSwatch = $id('left_stroke_swatch')
+    if (!fillSwatch || !strokeSwatch) return
+    const fill = this.editor.svgCanvas.getColor('fill')
+    const stroke = this.editor.svgCanvas.getColor('stroke')
+    fillSwatch.classList.toggle('is-none', fill === 'none')
+    strokeSwatch.classList.toggle('is-none', stroke === 'none')
+    fillSwatch.style.background = fill === 'none' ? '#111' : fill
+    strokeSwatch.style.background = stroke === 'none' ? '#111' : stroke
+  }
+
+  /**
+   * @param {"fill"|"stroke"} target
+   * @returns {void}
+   */
+  setActivePaintTarget (target) {
+    this.editor.activePaint = target
+    const fillBtn = $id('left_fill_btn')
+    const strokeBtn = $id('left_stroke_btn')
+    if (fillBtn) fillBtn.classList.toggle('is-active', target === 'fill')
+    if (strokeBtn) strokeBtn.classList.toggle('is-active', target === 'stroke')
+  }
+
+  /**
+   * @returns {void}
+   */
+  bindFillStrokeSwitcher () {
+    const fillBtn = $id('left_fill_btn')
+    const strokeBtn = $id('left_stroke_btn')
+    if (!fillBtn || !strokeBtn) return
+    if (fillBtn.dataset.bound === 'true') return
+    fillBtn.dataset.bound = 'true'
+    strokeBtn.dataset.bound = 'true'
+
+    fillBtn.addEventListener('click', () => {
+      this.setActivePaintTarget('fill')
+    })
+    strokeBtn.addEventListener('click', () => {
+      this.setActivePaintTarget('stroke')
+    })
+
+    const syncFromPicker = (target) => {
+      this.setActivePaintTarget(target)
+      this.updateFillStrokeSwatches()
+    }
+    $id('fill_color')?.addEventListener('change', () => syncFromPicker('fill'))
+    $id('stroke_color')?.addEventListener('change', () => syncFromPicker('stroke'))
+    this.setActivePaintTarget(this.editor.activePaint || 'fill')
+    this.updateFillStrokeSwatches()
+  }
+
+  /**
    * @type {module}
    */
   init () {
@@ -218,6 +273,11 @@ class LeftPanel {
     $click($id('tool_ellipse'), this.clickEllipse.bind(this))
     $click($id('tool_circle'), this.clickCircle.bind(this))
     $click($id('tool_fhellipse'), this.clickFHEllipse.bind(this))
+
+    const { i18next } = this.editor
+    $id('left_fill_btn').title = i18next.t('properties.fill_color')
+    $id('left_stroke_btn').title = i18next.t('properties.stroke_color')
+    this.setActivePaintTarget(this.editor.activePaint || 'fill')
   }
 }
 

@@ -80,7 +80,37 @@ class LayersPanel {
     $id('se-cmenu-layers-list').addEventListener('change', (e) => { this.lmenuFunc(e) })
     this.initInspectorTabs()
     this.initInspectorSections()
+    this.migrateBottomControls()
     this.toggleSidePanel(this.editor.configObj.curConfig.showlayers)
+  }
+
+  /**
+   * Move legacy bottom-bar controls into left rail and inspector slots.
+   * @returns {void}
+   */
+  migrateBottomControls () {
+    const move = (controlId, slotId) => {
+      const control = $id(controlId)
+      const slot = $id(slotId)
+      if (!control || !slot) return
+      slot.append(control)
+    }
+
+    move('zoom', 'tool-wrapper')
+    move('fill_color', 'inspector_fill_slot')
+    move('stroke_color', 'inspector_stroke_slot')
+    move('stroke_width', 'inspector_stroke_slot')
+    move('stroke_style', 'inspector_stroke_slot')
+    move('stroke_linejoin', 'inspector_stroke_slot')
+    move('stroke_linecap', 'inspector_stroke_slot')
+    move('opacity', 'inspector_opacity_slot')
+    move('palette', 'inspector_palette_slot')
+
+    const toolsBottom = $id('tools_bottom')
+    if (toolsBottom && toolsBottom.childElementCount === 0) {
+      toolsBottom.classList.add('is-empty')
+    }
+    this.editor.leftPanel.bindFillStrokeSwitcher()
   }
 
   initInspectorResizer () {

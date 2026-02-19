@@ -164,7 +164,8 @@ class BottomPanel {
   handlePalette (e) {
     e.preventDefault()
     // shift key or right click for stroke
-    const { picker, color } = e.detail
+    const { color } = e.detail
+    const picker = this.editor.activePaint || e.detail.picker
     // Webkit-based browsers returned 'initial' here for no stroke
     const paint =
       color === 'none'
@@ -182,6 +183,8 @@ class BottomPanel {
     ) {
       this.editor.svgCanvas.setPaintOpacity(picker, 1.0)
     }
+    this.editor.leftPanel.setActivePaintTarget(picker)
+    this.editor.leftPanel.updateFillStrokeSwatches()
     this.updateToolButtonState()
   }
 
@@ -248,6 +251,7 @@ class BottomPanel {
       this.editor.selectedElement,
       apply
     )
+    this.editor.leftPanel.updateFillStrokeSwatches()
   }
 }
 

@@ -6,7 +6,9 @@ const template = document.createElement('template')
 template.innerHTML = `
   <style>
   :host {
-    padding: 0px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
   }
   elix-menu-button::part(menu) {
     background-color: hsl(var(--surface-2)) !important;
@@ -15,7 +17,15 @@ template.innerHTML = `
     border-radius: var(--radius-sm);
   }
   elix-menu-button::part(popup-toggle) {
-    padding: 0.25em 0.30em !important
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    min-width: 0 !important;
+  }
+  elix-menu-button::part(popup-toggle):hover {
+    background: hsl(var(--surface-3)) !important;
+    border-radius: var(--radius-sm);
   }
   :host ::slotted([current]){
     background-color: hsl(var(--accent-primary) / 0.18) !important;
@@ -65,18 +75,32 @@ export class SeMenu extends HTMLElement {
    * @returns {void}
    */
   attributeChangedCallback (name, oldValue, newValue) {
-    const image = new Image()
     if (oldValue === newValue) return
     switch (name) {
       case 'src':
+        {
+          const oldImage = this.$label.querySelector('img[data-se-menu-icon="true"]')
+          if (oldImage) oldImage.remove()
+          const image = new Image()
         image.src = this.imgPath + '/' + newValue
-        image.width = 24
-        image.height = 24
+          image.width = 16
+          image.height = 16
         image.alt = 'logo'
+          image.setAttribute('data-se-menu-icon', 'true')
         this.$label.prepend(image)
+        }
         break
       case 'label':
-        this.$label.prepend(newValue)
+        {
+          const oldLabel = this.$label.querySelector('span[data-se-menu-label="true"]')
+          if (oldLabel) oldLabel.remove()
+          if (newValue) {
+            const label = document.createElement('span')
+            label.textContent = newValue
+            label.setAttribute('data-se-menu-label', 'true')
+            this.$label.prepend(label)
+          }
+        }
         break
       default:
         console.error(`unknown attribute: ${name}`)
